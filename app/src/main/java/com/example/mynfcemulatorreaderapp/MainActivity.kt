@@ -44,9 +44,8 @@ class MainActivity : AppCompatActivity(), NfcAdapter.ReaderCallback {
             try {
                 isoDep.connect()
 
-                // 1. SELECT AID parancs összeállítása (F0010203040506)
+                // # SELECT AID parancs összeállítása (A0000002471001) - Ez egyezzen meg a HCE alkalmazás (host-apdu-service>aid-group>aid-filter android:name) értékével!!!
                 // Formátum: [CLA] [INS] [P1] [P2] [Lc] [Data] [Le]
-                //val selectCommand = hexStringToByteArray("00A4040007F001020304050600")
                 val selectCommand = hexStringToByteArray("00A4040007A000000247100100")
                 // 2. Parancs küldése az emuláló telefonnak
                 val response = isoDep.transceive(selectCommand)
